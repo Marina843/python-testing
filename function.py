@@ -1,0 +1,63 @@
+def add(x, y): 
+    return x + y
+
+def get_user_full_name(user_data):
+ #"""Возвращает полное имя пользователя из словаря."""
+    first_name = user_data.get("first_name", "")
+    last_name = user_data.get("last_name", "")
+    return f"{first_name} {last_name}".strip()
+
+def divide(a, b):
+ """Делит число a на b."""
+ if b == 0: 
+    raise ValueError("Деление на ноль невозможно")
+ return a / b
+
+
+#Самостоятельное задание
+
+#Задача 1
+
+def is_valid_password(password: str) -> bool:
+ """
+ Проверяет, соответствует ли пароль минимальным требованиям по длине.
+ Требования: длина пароля должна быть не менее 8 символов.
+ """
+ return len(password) >= 8
+
+#Задача 2
+
+def get_age_group(age: int) -> str:
+    """
+    Возвращает возрастную группу по возрасту.
+    - До 13 лет: "ребенок"
+    - От 13 до 18 лет: "подросток"
+    - Старше 18 лет: "взрослый"
+    """
+    if age < 13:
+       return "ребенок"
+    elif 13 <= age < 18:
+       return "подросток"
+    else:
+       return "взрослый"
+
+#Задача 3
+
+def calculate_cart_total(cart_items: list[dict]) -> float:
+ """
+ Рассчитывает общую стоимость товаров в корзине.
+ Каждый товар - это словарь с ключами "name", "price", "quantity".
+ """
+ total_cost = 0.0
+ for item in cart_items:
+    total_cost += item["price"] * item["quantity"]
+ return total_cost
+
+#Задача 4
+
+def get_value_from_dict(data_dict: dict, key: str):
+      """
+      Возвращает значение из словаря по ключу.
+      Если ключа нет, Python по умолчанию вызовет исключение KeyError.
+      """
+      return data_dict[key]
