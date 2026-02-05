@@ -53,6 +53,8 @@ def calculate_cart_total(cart_items: list[dict]) -> float:
     total_cost += item["price"] * item["quantity"]
  return total_cost
 
+
+
 #Задача 4
 
 def get_value_from_dict(data_dict: dict, key: str):
@@ -61,3 +63,23 @@ def get_value_from_dict(data_dict: dict, key: str):
       Если ключа нет, Python по умолчанию вызовет исключение KeyError.
       """
       return data_dict[key]
+
+#Задача 5
+class InsufficientFundsError(Exception):
+   """Исключение, вызываемое при нехватке средств."""
+   pass
+class Wallet:
+ def __init__(self, initial_balance: float = 0.0):
+   if initial_balance < 0:
+     raise ValueError("Начальный баланс не может быть отрицательным.")
+   self.balance = initial_balance
+ def deposit(self, amount: float):
+   if amount <= 0:
+     raise ValueError("Сумма пополнения должна быть положительной.")
+   self.balance += amount
+ def withdraw(self, amount: float):
+   if amount <= 0:
+     raise ValueError("Сумма снятия должна быть положительной.")
+   if amount > self.balance:
+     raise InsufficientFundsError("Недостаточно средств на счете.")
+   self.balance -= amount

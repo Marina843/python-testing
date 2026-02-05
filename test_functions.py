@@ -106,7 +106,7 @@ assert is_valid_password("aaaaa") == False
 assert is_valid_password("aaaaaaaa") == True
 
 #Задача 2
-import pytest
+
 from function import get_age_group
 
 test_cases = [
@@ -114,32 +114,90 @@ test_cases = [
       (13, "подросток"),
       (17, "подросток"),
       (18, "взрослый") ]
-@pytest.mark.parametrize("age,expected")
+@pytest.mark.parametrize("age,expected",test_cases)
 def test_parametrized(age,expected):
       assert get_age_group(age) == expected
 
 #Задача 3
+
 import pytest
 from function import calculate_cart_total
 
 @pytest.fixture
-def sample_cart():
-      return {
-            "name": "Товар 1", "price": 500.0, "quantity": 1,
-            "name": "Товар 2", "price": 1000.0, "quantity": 1,
-            "name": "Товар 3", "price": 1500.0, "quantity": 1,
-      }
-def test_calculate_cart(sample_cart):
-      expected = 3000.0
-      assert calculate_cart_total(sample_cart) == expected
+def cart_items():
+      return [
+            {"name": "Товар 1", "price": 500.0, "quantity": 1},
+            {"name": "Товар 2", "price": 1000.0, "quantity": 1},
+            {"name": "Товар 3", "price": 1500.0, "quantity": 1}
+      ]
 
-def test_cart_item(sample_cart):
-      product_name = [item["name"] for item in sample_cart]
-      assert "Товар 3" in product_name
+
+def test_calculate_cart(cart_items):
+      expected = (500.0 * 1 + 1000.0 * 1 + 1500.0 * 1)
+      price = calculate_cart_total(cart_items)
+      assert price == expected
+
+def test_cart(cart_items):
+      item_names = [item["name"] for item in cart_items]
+      assert "Товар 1" in item_names
 
 
 
 #Задача 4
 from function import get_value_from_dict
-#def test_return_data(get_value_from_dict):
-      
+def test_get_value():
+      dict = {"name": "Товар 4", "quantity": 1}
+      assert get_value_from_dict(dict, "name") == "Товар 4"
+      assert get_value_from_dict(dict, "quantity") == 1
+
+def test_get_value_raises_error():
+      dict = {"name": "Товар 4", "quantity": 1}
+      with pytest.raises(KeyError):
+            get_value_from_dict(dict,"none")
+
+
+            
+            
+
+ #Задача 5
+import pytest
+from function import Wallet, InsufficientFundsError
+
+@pytest.fixture
+def wallet():
+      return Wallet(initial_balance=20.0)
+
+def test_deposit(wallet):
+      wallet.deposit(30.0)
+      assert wallet.balance == 50.0
+
+def test_withdraw(wallet):
+      wallet.withdraw(10.0)
+      assert wallet.balance == 10.0
+
+def test_withdraw_InsufficientFundsError(wallet):
+       with pytest.raises(InsufficientFundsError):
+             wallet.withdraw(100.0)
+
+wallet_test_cases = [
+      (" __init__", -10.0),
+      ("deposit", 0.0),
+      ("withdraw", -5.0)
+]
+
+
+@pytest.mark.parametrize ("method, amount", wallet_test_cases)
+
+def test_value_error(method, amount):
+      if method == "__init__":
+            with pytest.raises(ValueError):
+                  Wallet(initial_balance=amount)
+      else: 
+            wallet = Wallet(initial_balance=20.0)
+            if method == "deposit":
+                  with pytest.raises(ValueError):
+                        wallet.deposit(amount)
+            elif method == "withdraw":
+                  with pytest.raises(ValueError):
+                        wallet.withdraw(amount)
+
